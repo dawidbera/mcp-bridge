@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "enterprise-ops-bridge": {
+      "command": "python",
+      "args": ["-m", "mcp_server.cli", "run-stdio"],
+      "env": {
+        "DATABASE_URL": "postgresql://readonly_user:secret@localhost:5432/enterprise_db",
+        "KUBECONFIG": "/home/d/.kube/config"
+      }
+    }
+  }
+}
