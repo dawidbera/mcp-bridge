@@ -28,6 +28,34 @@ flowchart LR
     Server --> Health
 ```
 
+### Request & Security Flow
+
+```mermaid
+sequenceDiagram
+    participant Client as MCP Client
+    participant Server as Enterprise MCP Server
+    participant AST as sqlglot AST Validator
+    participant DB as Relational DB
+    participant Sanitizer as Secret Sanitizer
+
+    Client->>Server: initialize (stdio / SSE)
+    Client->>Server: read_resource("db://schema/orders")
+    Server-->>Client: Markdown DDL and constraints
+    Client->>Server: call_tool("execute_readonly_sql", query, max_rows)
+    Server->>AST: validate_and_enforce_readonly_sql(query, max_rows)
+    alt Mutating, DDL, or multi-statement SQL
+        AST--xServer: Raise SqlSafetyError before opening DB connection
+        Server-->>Client: ToolResult(success=False, error="Validation error...")
+    else Valid pure SELECT query
+        AST-->>Server: Normalized SQL with enforced LIMIT
+        Server->>DB: Execute inside read-only transaction
+        DB-->>Server: Raw rows
+        Server->>Sanitizer: Redact sensitive keys and credential patterns
+        Sanitizer-->>Server: Sanitized rows
+        Server-->>Client: ToolResult(success=True, data=rows)
+    end
+```
+
 ## Features
 
 - **MCP Tools (`@mcp.tool`)**
