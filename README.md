@@ -2,6 +2,12 @@
 
 A secure, extensible **Model Context Protocol (MCP)** server and agent client ecosystem written in Python 3.11+. It bridges LLM reasoning (Claude Desktop, Cursor IDE, or custom Python agents) with relational databases and Kubernetes diagnostics while enforcing AST-level read-only SQL verification, Pydantic v2 validation, and sensitive data anonymization.
 
+## Demo
+
+![Enterprise Ops Bridge Demo](assets/demo.gif)
+
+Recorded with [VHS](https://github.com/charmbracelet/vhs) from [assets/demo.tape](assets/demo.tape).
+
 ## Architecture
 
 ```mermaid
