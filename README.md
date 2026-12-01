@@ -6,8 +6,6 @@ A secure, extensible **Model Context Protocol (MCP)** server and agent client ec
 
 ![Enterprise Ops Bridge Demo](assets/demo.gif)
 
-Recorded with [VHS](https://github.com/charmbracelet/vhs) from [assets/demo.tape](assets/demo.tape).
-
 ## Architecture
 
 ```mermaid
